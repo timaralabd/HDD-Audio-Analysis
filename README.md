@@ -1,54 +1,94 @@
-[HDD Audio Analysis]
+# HDD Audio Analysis
+## HDD Mekanik Arıza Tespit Sistemi
 
-PROJE HAKKIND:
-Bu proje, HDD(Hard Disk Drive)sesleri analiz ederek mekanik arızaları yapay zeka yöntemleri ile tespit etmeyi amaçlamaktadır.
-Ses kayıtları ön işleme adımlarından geçirilmiş,Mel_Spektrogram görüntüleri oluşturulmuş ve ve görüntüler kullanılarak CNN tabanlı modeller
-eğitilmiştir.Ayrıca model TensorFlow Lite formatına dönüştürülmüş ve Streamlit kullanılarak kullanıcı dostu bir arayüz geliştirilmiştir
-_____
-PROJE ÖZELLİKLERİ:
+Bu proje, HDD (Hard Disk Drive) cihazlarından alınan ses kayıtlarını analiz ederek olası mekanik arıza türlerini sınıflandırmak amacıyla geliştirilmiştir. Sistem, ses sinyallerini işleyerek farklı arıza türlerini makine öğrenmesi ve derin öğrenme yöntemleriyle tespit etmeyi hedeflemektedir.
 
-1.HDD ses analizi 
+## Projenin Amacı
 
-2.Veri ön işleme
+Projenin temel amacı, HDD cihazlarından gelen sesleri analiz ederek mekanik sorunların erken aşamada tespit edilmesine yardımcı olmaktır. Ses sinyallerinden elde edilen özellikler kullanılarak arıza sınıflandırması yapılmaktadır.
 
-3.Gürültü azalrıma
+## Veri Seti
 
-4.Sessizlik kaldırma
+Projede kullanılan veri seti toplam **81 orijinal ses kaydından** oluşmaktadır. Veri artırma işlemleriyle bu sayı **243 ses kaydına** çıkarılmış ve toplam **324 Mel spektrogram** elde edilmiştir.
 
-5.Mel-Spektrogram oluşturma
+Sınıflandırma işlemi dört farklı sınıf üzerinden gerçekleştirilmektedir:
 
-6.Veri artırma(Data Augmentatin)
+- `head`
+- `head/surface`
+- `motor`
+- `surface`
 
-7.Lightweight CNN modeli
+## Uygulanan Yöntemler
 
-8.CBAM Attention Mekanizması 
+### 1. Ses Ön İşleme
+- Sessiz bölümlerin temizlenmesi
+- Gürültü azaltma (Denoising)
+- RMS Energy analizi
+- Zero Crossing Rate (ZCR) analizi
+- MFCC özellik çıkarımı
 
-9.TensorFlow Lite model optimizasyonu
+### 2. Veri Artırma
+Modelin farklı ses örnekleri üzerinde daha iyi öğrenebilmesi için veri artırma yöntemleri uygulanmıştır.
 
-10.Streamlit tabanlı kullanıcı arayüzü
+### 3. Görselleştirme
+Ses kayıtlarından Mel spektrogramlar oluşturularak ses sinyallerinin görsel temsilleri elde edilmiştir.
 
-_____
-KULLANILAN TEKNOLOJİLER:
+### 4. Makine Öğrenmesi Modelleri
+Aşağıdaki algoritmalar kullanılarak model karşılaştırmaları yapılmıştır:
 
-1.Python
+- Random Forest
+- Support Vector Machine (SVM)
+- K-Nearest Neighbors (KNN)
 
-2.TensorFlow
+### 5. Derin Öğrenme Modelleri
+- Lightweight CNN
+- CBAM Attention CNN
 
-3.TensorFlow Lite
+### 6. Model Dönüştürme
+Eğitilen modelin daha hafif ve farklı ortamlarda kullanılabilir olması amacıyla TensorFlow Lite (TFLite) dönüşümü gerçekleştirilmiştir.
 
-4.Keras
+## Kullanılan Teknolojiler
 
-5.Streamlit
+- Python 3.11
+- NumPy
+- Pandas
+- Librosa
+- Scikit-learn
+- TensorFlow / Keras
+- TensorFlow Lite
+- Matplotlib
+- Streamlit
+- FFmpeg
 
-6.Librosa
+## Proje Dosya Yapısı
 
-7.Numpy
+| Dosya | Açıklama |
+|---|---|
+| `gorev6_2_model_comparison.py` | Makine öğrenmesi modellerinin karşılaştırılması |
+| `gorev_7_1_create_melspectrogram.py` | Mel spektrogram oluşturma |
+| `gorev_7_1_lightweight_cnn.py` | Lightweight CNN modeli |
+| `gorev_7_2_cbam_attention.py` | CBAM Attention CNN modeli |
+| `gorev_8_1_tflite_conversion.py` | TensorFlow Lite model dönüşümü |
+| `HDD Backup Clean/8_2_app.py` | Streamlit arayüzü |
 
-8.Pandas
+## Uygulamayı Çalıştırma
 
-9.Matplotlib
+Gerekli Python paketleri yüklendikten ve FFmpeg kurulduktan sonra proje aşağıdaki komutla çalıştırılabilir:
 
-10.OpenCV
+```bash
+py -3.11 -m streamlit run "HDD Backup Clean\8_2_app.py"
+```
 
-11.Scikit-learn
+## Proje Arayüzü
 
+Geliştirilen Streamlit arayüzü üzerinden ses dosyası yüklenerek analiz işlemi gerçekleştirilebilir. Sistem, yüklenen ses kaydını işleyerek tahmin edilen arıza sınıfını kullanıcıya gösterir.
+
+## Önemli Not
+
+Bu proje eğitim ve araştırma amacıyla geliştirilmiş bir prototiptir. Veri setinin sınırlı olması nedeniyle sonuçlar kesin bir teknik arıza teşhisi olarak değerlendirilmemelidir.
+
+## Geliştirici
+
+TİMAR ELABD ELHASAN 
+
+GitHub: [HDD Audio Analysis](https://github.com/timaralabd/HDD-Audio-Analysis)
